@@ -1,76 +1,674 @@
-/* =========================
-   CONTACT
-========================= */
+/* =========================================
+   CONTACT SECTION
+   Midnight Graphite × Electric Mint
+========================================= */
 
-.contact-card {
+.connect-section {
+  position: relative;
+
+  padding: 24px 0 65px;
+
+  isolation: isolate;
+}
+
+/* =========================================
+   MAIN CONTACT PANEL
+========================================= */
+
+.connect-panel {
+  position: relative;
+
+  padding: clamp(35px, 5vw, 70px);
+
+  background: var(--card);
+
+  border: 1px solid var(--border-hover);
+  border-radius: 30px;
+
+  overflow: hidden;
+
+  isolation: isolate;
+
+  box-shadow: var(--shadow-sm);
+}
+
+/* Ambient lighting */
+
+.connect-glow {
+  position: absolute;
+
+  width: 750px;
+  height: 750px;
+
+  top: -340px;
+  right: -180px;
+
+  background: radial-gradient(
+    circle,
+    var(--primary-glow),
+    transparent 70%
+  );
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Decorative grid */
+
+.connect-pattern {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  width: 45%;
+  height: 100%;
+
+  background-image: radial-gradient(
+    var(--primary) 1px,
+    transparent 1px
+  );
+
+  background-size: 19px 19px;
+
+  mask-image: linear-gradient(
+    225deg,
+    black,
+    transparent 70%
+  );
+
+  opacity: 0.13;
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* =========================================
+   GRID LAYOUT
+========================================= */
+
+.connect-layout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 0.9fr);
+
+  gap: clamp(40px, 6vw, 85px);
+
+  align-items: center;
 }
 
-.contact-card.glass {
-  padding: 35px;
-
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.06);
-
-  border-radius: 24px;
-
-  backdrop-filter: blur(18px);
-
-  box-shadow:
-    0 25px 70px rgba(0,0,0,0.45);
+.connect-content {
+  min-width: 0;
 }
 
-.contact-item {
+/* =========================================
+   HEADING
+========================================= */
+
+.connect-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-bottom: 22px;
+
+  color: var(--primary);
+
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.connect-eyebrow > span {
+  width: 32px;
+  height: 1px;
+
+  background: var(--primary);
+}
+
+.connect-content h2 {
+  margin: 0 0 24px;
+
+  color: var(--text);
+
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 5vw, 4.7rem);
+  font-weight: 700;
+
+  letter-spacing: -0.065em;
+  line-height: 1.06;
+}
+
+.connect-content h2 span {
+  color: var(--primary);
+}
+
+.connect-description {
+  max-width: 530px;
+
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+/* =========================================
+   AVAILABILITY
+========================================= */
+
+.connect-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 24px;
+
+  padding: 11px 16px;
+
+  background: var(--primary-soft);
+
+  border: 1px solid var(--border-hover);
+  border-radius: 999px;
+
+  color: var(--primary);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  line-height: 1.5;
+}
+
+.connect-status-dot {
+  position: relative;
+
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  background: var(--success);
+
+  border-radius: 50%;
+}
+
+.connect-status-dot::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: var(--success);
+  border-radius: 50%;
+
+  animation: connectPulse 2.5s ease-out infinite;
+}
+
+@keyframes connectPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: scale(2.7);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   LOCATION
+========================================= */
+
+.connect-meta {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+
+  gap: 20px;
+
+  margin-top: 24px;
+}
+
+.connect-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--muted);
+
+  font-size: 14px;
+}
+
+.connect-meta-item svg {
+  flex-shrink: 0;
+
+  color: var(--primary);
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.connect-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 14px;
+
+  margin-top: 32px;
+}
+
+.connect-primary,
+.connect-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  min-height: 51px;
+  padding: 0 21px;
+
+  border-radius: 13px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.connect-primary {
+  background: var(--primary);
+
+  color: var(--button-text);
+
+  border: 1px solid transparent;
+}
+
+.connect-primary:hover {
+  background: var(--primary-hover);
+
+  color: var(--button-text);
+}
+
+.connect-secondary {
+  background: var(--bg-secondary);
+
+  border: 1px solid var(--border);
+
+  color: var(--text);
+}
+
+.connect-secondary:hover {
+  background: var(--primary-soft);
+
+  border-color: var(--border-hover);
+
+  color: var(--primary);
+}
+
+/* =========================================
+   CONTACT CARDS
+========================================= */
+
+.connect-links {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  min-width: 0;
+}
+
+.connect-link-card {
+  display: flex;
+  align-items: center;
+
   gap: 18px;
 
-  padding: 20px;
+  min-width: 0;
+  min-height: 108px;
 
-  border-radius: 18px;
+  padding: 22px;
 
-  text-decoration: none;
+  background: var(--bg-secondary);
 
-  color: white;
+  border: 1px solid var(--border);
+  border-radius: 19px;
 
-  background: rgba(255,255,255,0.03);
-
-  border: 1px solid rgba(255,255,255,0.06);
-
-  transition: all 0.3s ease;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
 }
 
-.contact-item:hover {
-  transform: translateY(-5px);
+.connect-link-card:hover {
+  background: var(--card-hover);
 
-  border-color: rgba(124,58,237,0.4);
+  border-color: var(--border-hover);
 
-  background: rgba(124,58,237,0.08);
+  box-shadow: var(--shadow-sm);
 }
 
-.contact-item svg {
-  font-size: 1.8rem;
-  color: #22d3ee;
+.connect-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 50px;
+  height: 50px;
+
+  flex-shrink: 0;
+
+  color: var(--primary);
+
+  background: var(--primary-soft);
+
+  border: 1px solid var(--border-hover);
+  border-radius: 15px;
+
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
 }
 
-.contact-item h4 {
-  margin-bottom: 4px;
-  font-size: 1rem;
+.connect-link-card:hover .connect-link-icon {
+  background: var(--primary);
+
+  color: var(--button-text);
+
+  transform: rotate(-5deg);
 }
 
-.contact-item span {
-  color: #a1a1aa;
-  font-size: 0.9rem;
+.connect-link-content {
+  flex: 1;
+  min-width: 0;
 }
 
-/* =========================
+.connect-link-content h3 {
+  margin: 0 0 7px;
+
+  color: var(--text);
+
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+
+  letter-spacing: -0.025em;
+}
+
+.connect-link-content p,
+.connect-email {
+  color: var(--muted);
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.connect-email {
+  transition: color var(--transition-fast);
+}
+
+.connect-email:hover {
+  color: var(--primary);
+}
+
+/* Arrow */
+
+.connect-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  color: var(--muted);
+
+  transition:
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.connect-link-card:hover .connect-link-arrow {
+  transform: translate(3px, -3px);
+
+  color: var(--primary);
+}
+
+/* =========================================
+   COPY EMAIL BUTTON
+========================================= */
+
+.connect-copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  background: var(--card);
+
+  border: 1px solid var(--border);
+  border-radius: 11px;
+
+  color: var(--primary);
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.connect-copy-button:hover {
+  background: var(--primary-soft);
+
+  border-color: var(--border-hover);
+}
+
+.connect-copy-button span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.connect-copy-status {
+  display: block;
+
+  color: var(--primary);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.connect-copy-status:not(:empty) {
+  margin-top: 5px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+  .connect-layout {
+    grid-template-columns: 1fr;
+
+    gap: 45px;
+  }
+
+  .connect-panel {
+    padding: 40px;
+  }
+
+  .connect-description {
+    max-width: 650px;
+  }
+
+  .connect-links {
+    display: grid;
+
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    );
+  }
+
+  .connect-link-card:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================
    MOBILE
-========================= */
+========================================= */
 
 @media (max-width: 768px) {
-  .contact-card.glass {
-    padding: 24px;
+  .connect-section {
+    padding-bottom: 45px;
+  }
+
+  .connect-panel {
+    padding: 30px;
+
+    border-radius: 23px;
+  }
+
+  .connect-layout {
+    gap: 35px;
+  }
+
+  .connect-content h2 {
+    font-size: clamp(2.8rem, 9vw, 4rem);
+  }
+
+  .connect-description {
+    font-size: 0.95rem;
+  }
+
+  .connect-links {
+    grid-template-columns: 1fr;
+
+    gap: 14px;
+  }
+
+  .connect-link-card {
+    min-height: 95px;
+    padding: 20px;
+  }
+
+  .connect-link-icon {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .connect-panel {
+    padding: 23px 19px;
+
+    border-radius: 20px;
+  }
+
+  .connect-eyebrow {
+    font-size: 10px;
+  }
+
+  .connect-content h2 {
+    font-size: clamp(2.5rem, 11vw, 3.4rem);
+  }
+
+  .connect-description {
+    font-size: 0.9rem;
+  }
+
+  .connect-availability {
+    font-size: 11px;
+
+    padding: 10px 12px;
+  }
+
+  .connect-meta {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 14px;
+  }
+
+  .connect-actions {
+    flex-direction: column;
+
+    gap: 12px;
+  }
+
+  .connect-primary,
+  .connect-secondary {
+    width: 100%;
+  }
+
+  .connect-link-card {
+    gap: 12px;
+
+    min-height: 90px;
+    padding: 15px;
+
+    border-radius: 16px;
+  }
+
+  .connect-link-icon {
+    width: 40px;
+    height: 40px;
+
+    border-radius: 12px;
+  }
+
+  .connect-link-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .connect-link-content h3 {
+    font-size: 1rem;
+  }
+
+  .connect-link-content p,
+  .connect-email {
+    font-size: 12px;
+  }
+
+  .connect-copy-button {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .connect-status-dot::after {
+    animation: none;
+    opacity: 0;
   }
 }

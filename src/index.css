@@ -1,27 +1,39 @@
-* {
+/* =========================================
+   PORTFOLIO — BASE STYLES
+========================================= */
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+  scroll-padding-top: 110px;
 
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
-  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
 
-  background: #0b0f19;
+  background-color: var(--bg);
+  color: var(--text);
 
-  color: #ffffff;
+  font-family: var(--font-body);
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
 
-  overflow-x: hidden;
+#root {
+  min-height: 100vh;
 }
 
 a {
@@ -31,6 +43,66 @@ a {
 
 button,
 input,
-textarea {
-  font-family: inherit;
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: rgba(94, 234, 212, 0.25);
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 5px;
+}
+
+/* Custom scrollbar */
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 768px) {
+  html { scroll-padding-top: 90px; }
 }

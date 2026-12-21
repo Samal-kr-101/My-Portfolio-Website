@@ -1,45 +1,65 @@
-import { FaGithub, FaLinkedinIn, FaEnvelope } from "react-icons/fa";
+import { motion, useReducedMotion } from "motion/react";
+
+import { FiCode } from "react-icons/fi";
+
 import "../styles/footer.css";
 
 export default function Footer() {
+  const reduceMotion = useReducedMotion();
+
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="footer">
+    <footer className="portfolio-footer">
+      <div className="container">
 
-      <div className="footer-glow"></div>
+        <motion.div
+          className="portfolio-footer-content"
+          initial={
+            reduceMotion
+              ? false
+              : {
+                  opacity: 0,
+                  y: 15,
+                }
+          }
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{ once: true }}
+          transition={{
+            duration: 0.5,
+          }}
+        >
+          {/* Brand */}
 
-      <div className="footer-content">
+          <div className="footer-brand">
+            <span className="footer-brand-logo">
+              SK
+            </span>
 
-        <span className="footer-badge">
-                Open to Internships & Full Stack Opportunities
-        </span>
+            <span className="footer-brand-name">
+              Samal<span>.dev</span>
+            </span>
+          </div>
 
-        <h2>Building. Learning. Growing.</h2>
+          {/* Copyright */}
 
-        <p>
-            Full Stack Developer with hands-on experience in MERN Stack,
-            passionate about software engineering, problem solving, and
-            building products that deliver real value.
-        </p>
+          <p className="footer-copyright">
+            © {currentYear} Samal Kumar Choudhary
+          </p>
 
-        <div className="footer-socials">
-          <a href="https://github.com/Samal-kr-101" target="_blank" rel="noreferrer">
-            <FaGithub />
-          </a>
+          {/* Technology */}
 
-          <a href="https://www.linkedin.com/in/samal-kumar-choudhary-0139582a9/" target="_blank" rel="noreferrer">
-            <FaLinkedinIn />
-          </a>
+          <div className="footer-built">
+            <FiCode size={16} />
 
-          <a href="mailto:samalkr7739@gmail.com">
-            <FaEnvelope />
-          </a>
-        </div>
-
-        <div className="footer-bottom">
-          <span>© 2026 Samal Kumar Choudhary</span>
-          <span>Built with React & ❤️</span>
-        </div>
-
+            <span>
+              Built with React & Motion
+            </span>
+          </div>
+        </motion.div>
       </div>
     </footer>
   );

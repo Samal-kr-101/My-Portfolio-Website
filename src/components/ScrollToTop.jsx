@@ -1,38 +1,52 @@
 import { useEffect, useState } from "react";
-import { FaArrowUp } from "react-icons/fa";
+import { FiArrowUp } from "react-icons/fi";
 import "../styles/scrollToTop.css";
 
 export default function ScrollToTop() {
-  const [visible, setVisible] = useState(false);
+  const [scroll, setScroll] = useState({ visible: false, percent: 0 });
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.scrollY > 400) {
-        setVisible(true);
-      } else {
-        setVisible(false);
-      }
+    const update = () => {
+      const root = document.scrollingElement;
+      const maxScroll = root.scrollHeight - root.clientHeight;
+      const percent =
+        maxScroll > 0
+          ? Math.min(100, Math.max(0, Math.round((root.scrollTop / maxScroll) * 100)))
+          : 0;
+      const visible = root.scrollTop > 400;
+
+      setScroll((previous) =>
+        previous.visible === visible && previous.percent === percent
+          ? previous
+          : { visible, percent }
+      );
     };
 
-    window.addEventListener("scroll", toggleVisibility);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
 
-    return () =>
-      window.removeEventListener("scroll", toggleVisibility);
+    // Recalculate when filters or expandable sections change the page height.
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      observer.disconnect();
+    };
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
   return (
-    <button
-      className={`scroll-top ${visible ? "show" : ""}`}
-      onClick={scrollToTop}
+    <a
+      href="#home"
+      className={`scroll-top${scroll.visible ? " show" : ""}`}
+      aria-label="Back to top"
+      title={`${scroll.percent}% scrolled · ${100 - scroll.percent}% left`}
+      style={{ "--scroll-progress": `${scroll.percent}%` }}
     >
-      <FaArrowUp />
-    </button>
+      <FiArrowUp size={19} aria-hidden="true" />
+      <span aria-hidden="true">{scroll.percent}%</span>
+    </a>
   );
 }
